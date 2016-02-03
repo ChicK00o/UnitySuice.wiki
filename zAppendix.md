@@ -1,3 +1,5 @@
+
+**********************************************************************************
 Discussion with Joseph Cooper :
 
 - Execute Order has to be manually called in some service. One service injects all singleton and it calls an init function manually. Thats how Google does it at least based on guice example
@@ -16,6 +18,10 @@ Discussion with Joseph Cooper :
     + if you keep this clear separation you can write unit tests and mocks without any effort
 - check out unity test tools as well
 - http://www.javabeat.net/introduction-to-google-guice/ : *Read This*
+
+**********************************************************************************
+
+Additional Data:
 - Other Dependency Injection Framework
     + [Zenject](https://github.com/modesttree/Zenject)
         * '+' ve Pre caching of Reflection - [Here](https://groups.google.com/forum/#!topic/zenject/Qp1362CY5Fs)
