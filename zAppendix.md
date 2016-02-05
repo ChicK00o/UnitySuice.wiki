@@ -20,22 +20,34 @@ Discussion with Joseph Cooper :
 - http://www.javabeat.net/introduction-to-google-guice/ : *Read This*
 
 Q - I currently have a monolithic bowler class, bowler manager, and bowler states, one that I wrote using FSM patterns
+
 A - Simply have a Service that does the business logic / loops /ticks, aka the Singelton, if you need to create helper classes for this service you can make an FSM to hold / transition states, etc. The service should interact with a controller which controls the views that the user interact / sees based on the business logic. Service < - > Controller < - > View. Controllers register to the services events via actions. Keeping the service decoupled.
 
+
 Q - So here the helper class instances, the fsm states will be directly created by the controller and also held by it?
+
 A - Well it depends what the states are used for if they are game states that the service is using, it should be in the service to do business logic. If the controller has states to show/hide different things and you want to manage the controller via states, you can put an FSM that’s related to controlling the view in the controller. At the controller/view level, I usually use mechanim’s state machine and have the controller just manage the state machine which then manages the view. But thats only for complex states and mostly animations
 
+
 Q - Service will have manager like control, and view will hold all the 3d model implementation and functions that are related to the in game model, this would be exposed by an interface to the controller?
+
 A - That is very correct.
 
+
 Q - And every other modules in the game will raise events that are handled by the service ? Well now one service is related to bowler, there are other services , related to batsman and fielders
+
 A - the Bowler service should just expose events and a simple api to start/stop it. Think single responsibility. and open up event delegates for things that need to listen to those services. If a services gets too complex, think of them as sub modules versus modules
 
+
 Q - Yes so the other service will raise event, which the bowler module will respond too?
+
 A - correct, but if the bowler module is just intereacting with 1 service. is should just be a sub module where the service creates the bowler module, then controls it / interacts with it, but if the bowler module has events that need to be public or an api for 3rd party modules as well, then it’s better to keep it as a dedicated module if that makes sense.
 
+
 Q - The difference between modules and sub modules is, one has delegates it uses to listen, where as the latter the parent service calls functions directly?
+
 A - apis + actions to communicate, yes. Parent MOdules -> SubModule API. SubModule Event -> Parent Module. But usually I just make a internal function. so its SubModule -> Parent#InteralFunction. The key rule of sub modules is just they are dependent on the parent module to function and no one else in the system needs to know about it otherwise what u will have is a bunch of public services.
+
 
 -You should try reading this some time: http://www.gamedev.net/page/resources/_/technical/game-programming/case-study-bomberman-mechanics-in-an-entity-component-system-r3159 ECS is an interesting take on game management as well
 
